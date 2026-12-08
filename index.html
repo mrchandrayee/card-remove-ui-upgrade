@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Basic remove buttons and premium swipe-to-remove product cards with undo.">
+<title>Card Remove UI Upgrade</title><link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <h1>CARD REMOVE UI UPGRADE</h1>
+    <p>HTML · CSS · JS</p>
+  </header>
+
+  <section class="section basic-section">
+    <h2>BASIC CARD REMOVE</h2>
+    <div class="basic-list" id="basic-list">
+      <article class="basic-card" data-product="headphones">
+        <img src="images/wireless-headphones.jpg" alt="Wireless headphones">
+        <div class="product-copy"><h3>Wireless Headphones</h3><p>$49.99</p></div>
+        <button class="basic-remove" type="button" aria-label="Remove Wireless Headphones">Remove</button>
+      </article>
+      <article class="basic-card" data-product="shoes">
+        <img src="images/sport-running-shoes.jpg" alt="Sport running shoes">
+        <div class="product-copy"><h3>Sport Running Shoes</h3><p>$69.99</p></div>
+        <button class="basic-remove" type="button" aria-label="Remove Sport Running Shoes">Remove</button>
+      </article>
+    </div>
+    <p class="empty basic-empty" hidden>No products left in this list.</p>
+  </section>
+
+  <p class="follow">FOLLOW FOR MORE UI INSPIRATION</p>
+
+  <section class="section premium-section">
+    <h2>PREMIUM CARD REMOVE</h2>
+    <div class="premium-list" id="premium-list">
+      <article class="premium-card" data-product="headphones">
+        <div class="product-row">
+          <img src="images/wireless-headphones.jpg" alt="Wireless headphones">
+          <div class="product-copy"><h3>Wireless Headphones</h3><p><strong>$49.99</strong> <del>$79.99</del></p></div>
+        </div>
+        <div class="swipe-track" data-swipe-track>
+          <span class="swipe-progress"></span>
+          <span class="swipe-text">Swipe to Remove</span>
+          <button class="swipe-thumb" type="button" aria-label="Swipe to remove Wireless Headphones">→</button>
+        </div>
+      </article>
+      <article class="premium-card" data-product="shoes">
+        <div class="product-row">
+          <img src="images/sport-running-shoes.jpg" alt="Sport running shoes">
+          <div class="product-copy"><h3>Sport Running Shoes</h3><p><strong>$69.99</strong> <del>$89.99</del></p></div>
+        </div>
+        <div class="swipe-track" data-swipe-track>
+          <span class="swipe-progress"></span>
+          <span class="swipe-text">Swipe to Remove</span>
+          <button class="swipe-thumb" type="button" aria-label="Swipe to remove Sport Running Shoes">→</button>
+        </div>
+      </article>
+    </div>
+    <p class="empty premium-empty" hidden>No products left in this list.</p>
+  </section>
+
+  <section class="code-panels" aria-label="HTML CSS and JavaScript code preview">
+    <article class="code-panel">
+      <header><span class="dots"><i></i><i></i><i></i></span><b>HTML</b></header>
+      <pre><code>&lt;div class="swipe-track" id="track"&gt;
+  &lt;div class="swipe-fill"&gt;&lt;/div&gt;
+  &lt;span class="swipe-text"&gt;
+    Swipe to Remove
+  &lt;/span&gt;
+  &lt;button class="swipe-thumb"&gt;→&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+    </article>
+    <article class="code-panel">
+      <header><span class="dots"><i></i><i></i><i></i></span><b>CSS</b></header>
+      <pre><code>.swipe-track {
+  position: relative;
+  height: 50px;
+  border-radius: 25px;
+  background: #eeeaf1;
+  overflow: hidden;
+}
+.swipe-thumb {
+  position: absolute;
+  left: 0;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(145deg,
+    #ff626e, #e91e4d);
+  color: #fff;
+}</code></pre>
+    </article>
+    <article class="code-panel wide">
+      <header><span class="dots"><i></i><i></i><i></i></span><b>JAVASCRIPT</b></header>
+      <pre><code>thumb.addEventListener("pointerdown", e =&gt; {
+  isDragging = true;
+  startX = e.clientX;
+});
+thumb.addEventListener("pointermove", e =&gt; {
+  if (!isDragging) return;
+  const delta = e.clientX - startX;
+  setThumbPosition(delta);
+});
+thumb.addEventListener("pointerup", () =&gt; {
+  if (currentPosition &gt;= maxPosition * 0.8) {
+    removeCard();
+  } else {
+    resetSwipe();
+  }
+});</code></pre>
+    </article>
+  </section>
+  <footer>HTML · CSS · JAVASCRIPT</footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <span id="toast-message">Item Removed! Undo in 3s</span>
+  <button id="undo-button" type="button">↶ Undo</button>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>
